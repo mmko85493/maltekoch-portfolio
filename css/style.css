@@ -12,7 +12,8 @@
    9. Om mig
    10. Kontakt og formular
    11. Footer
-   12. Responsivt design (tablet og mobil)
+   12. Teksturer (fotokopi, raster og revet kant)
+   13. Responsivt design (tablet og mobil)
    ========================================================= */
 
 
@@ -187,6 +188,30 @@ a {
 .nav a[aria-current="page"] {
   background-color: var(--sort);
   color: var(--pink);
+}
+
+/* Knapperne hælder lidt hver sin vej, som klistermærker der er sat skævt op.
+   Det giver det rå, håndlavede udtryk fra min styletile. */
+.nav a {
+  transition: transform 0.15s;
+}
+
+.nav li:nth-child(1) a {
+  transform: rotate(-2deg);
+}
+
+.nav li:nth-child(2) a {
+  transform: rotate(1.5deg);
+}
+
+.nav li:nth-child(4) a {
+  transform: rotate(-1.5deg);
+}
+
+/* Når man peger på en knap, retter den sig op (feedback til brugeren) */
+.nav li a:hover,
+.nav li a:focus {
+  transform: rotate(0deg);
 }
 
 
@@ -540,7 +565,73 @@ a {
 }
 
 
-/* ---------- 12. RESPONSIVT DESIGN ----------
+/* ---------- 12. TEKSTURER ----------
+   Fotokopi og raster kommer fra min styletile.
+   De er lavet som små SVG-filer, så de er skarpe på alle skærme
+   og næsten ikke fylder noget (under 1 KB hver). */
+
+/* Fotokopi: slidt støj og pletter oven på de sorte flader */
+.header,
+.hero,
+.sidetitel,
+.kontakt {
+  background-image: url("../images/fotokopi.svg");
+  background-attachment: fixed;   /* Teksturen ligger stille, så der ikke kommer synlige kanter mellem fladerne */
+}
+
+/* Raster: prikker, der bliver mindre og "løber ud" under en flade */
+.sidetitel,
+.baand {
+  position: relative;
+}
+
+.sidetitel::after,
+.baand::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 72px;
+  background-image: url("../images/raster.svg");
+}
+
+/* Under det pinke bånd på forsiden er prikkerne pink */
+.baand::after {
+  background-image: url("../images/raster-pink.svg");
+}
+
+/* Revet kant: den sorte kontaktsektion og den pinke footer
+   ser ud, som om de er revet ud af papir */
+.kontakt,
+.footer {
+  position: relative;
+}
+
+.kontakt::before,
+.footer::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: 32px;
+  background-image: url("../images/revet-sort.svg");
+}
+
+.footer::before {
+  background-image: url("../images/revet-pink.svg");
+}
+
+/* På kontaktsiden ligger to sorte flader lige efter hinanden.
+   Her skal der hverken være raster eller revet kant imellem dem. */
+.uden-raster::after,
+.sidetitel + .kontakt::before {
+  display: none;
+}
+
+
+/* ---------- 13. RESPONSIVT DESIGN ----------
    Breakpoints:
    - Under 1100px: tablet (mindre margin, mindre overskrifter)
    - Under 800px: mobil (alt i én kolonne, menu under logo) */
@@ -618,6 +709,13 @@ a {
 
   .logo img {
     width: 64px;
+  }
+
+  /* Mindre raster på mobil, så prikkerne ikke rammer teksten nedenunder */
+  .sidetitel::after,
+  .baand::after {
+    height: 36px;
+    background-size: 12px 36px;
   }
 
   /* Projektbilleder må ikke fylde hele mobilskærmen i højden */
