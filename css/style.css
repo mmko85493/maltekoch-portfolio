@@ -1,0 +1,685 @@
+/* =========================================================
+   maltekoch.dk – fælles stylesheet for alle sider
+   Opbygning:
+   1. Variabler (farver, skrifter, afstande)
+   2. Grundindstillinger
+   3. Genbrugelige elementer (container, knapper, labels)
+   4. Header og navigation
+   5. Sidetitel (den sorte top på undersider)
+   6. Forside
+   7. Projektkort og projektoversigt
+   8. Projektsider
+   9. Om mig
+   10. Kontakt og formular
+   11. Footer
+   12. Responsivt design (tablet og mobil)
+   ========================================================= */
+
+
+/* ---------- 1. VARIABLER ----------
+   Farverne kommer direkte fra min styletile.
+   Hvis jeg vil ændre en farve, gør jeg det kun her. */
+:root {
+  --sort: #171717;      /* Tryksort – tekst og mørke flader */
+  --papir: #F4F0E6;     /* Papir – lys baggrund */
+  --pink: #EF91BA;      /* Pink – knapper og handlinger */
+  --felt: #232323;      /* Lidt lysere sort til formularfelter */
+  --graa: #5a5a5a;      /* Grå til undertekster */
+
+  --overskrift: "Archivo Black", Arial, sans-serif;
+  --broedtekst: "DM Sans", Arial, sans-serif;
+
+  --bredde: 1248px;     /* Maks. bredde på indholdet (som i Figma) */
+  --kant: 96px;         /* Margin i siderne på desktop */
+}
+
+
+/* ---------- 2. GRUNDINDSTILLINGER ---------- */
+
+/* Gør at padding og border tælles med i bredden – nemmere at regne med */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--papir);
+  color: var(--sort);
+  font-family: var(--broedtekst);
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--overskrift);
+  font-weight: 400;          /* Archivo Black er allerede fed */
+  line-height: 1.1;
+  margin: 0 0 16px;
+}
+
+h1 { font-size: 80px; }
+h2 { font-size: 40px; }
+h3 { font-size: 24px; }
+
+p {
+  margin: 0 0 16px;
+}
+
+/* Billeder må aldrig blive bredere end deres boks (vigtigt for responsivt design) */
+img,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+}
+
+
+/* ---------- 3. GENBRUGELIGE ELEMENTER ---------- */
+
+/* Container: holder indholdet centreret med samme margin på alle sider (Alignment) */
+.container {
+  max-width: calc(var(--bredde) + var(--kant) * 2);
+  margin: 0 auto;
+  padding: 0 var(--kant);
+}
+
+/* Små labels med store bogstaver, f.eks. "PROJEKT / 01 AF 06" */
+.label {
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  margin: 0;
+}
+
+.label-pink {
+  color: var(--pink);
+}
+
+/* Knapper – pink er "normal", sort med pink tekst er "hover" (fra styletile) */
+.knap {
+  display: inline-block;
+  background-color: var(--pink);
+  color: var(--sort);
+  border: 2px solid var(--pink);
+  padding: 10px 16px;
+  font-family: var(--broedtekst);
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.knap:hover,
+.knap:focus {
+  background-color: var(--sort);
+  color: var(--pink);
+}
+
+/* Knap med kant, bruges på lys baggrund */
+.knap-kant {
+  border-color: var(--sort);
+}
+
+/* Tekstlink med pil, f.eks. "← Alle projekter" */
+.tekstlink {
+  font-weight: 700;
+  font-size: 20px;
+  text-decoration: none;
+}
+
+.tekstlink:hover {
+  text-decoration: underline;
+}
+
+
+/* ---------- 4. HEADER OG NAVIGATION ---------- */
+
+.header {
+  background-color: var(--sort);
+  border-bottom: 1px solid #6b4a59;
+}
+
+.header .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+
+.logo img {
+  width: 82px;
+}
+
+.nav ul {
+  display: flex;
+  gap: 24px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav a {
+  display: block;
+  background-color: var(--pink);
+  color: var(--sort);
+  border: 1px solid var(--pink);
+  padding: 12px 24px;
+  font-size: 17px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.nav a:hover,
+.nav a:focus {
+  background-color: var(--sort);
+  color: var(--pink);
+}
+
+/* Den side man står på: sort med pink kant (Contrast – man kan se hvor man er) */
+.nav a[aria-current="page"] {
+  background-color: var(--sort);
+  color: var(--pink);
+}
+
+
+/* ---------- 5. SIDETITEL (undersider) ---------- */
+
+.sidetitel {
+  background-color: var(--sort);
+  color: var(--papir);
+  padding: 32px 0 48px;
+}
+
+.sidetitel h1 {
+  margin: 24px 0 0;
+}
+
+/* Brødkrummer: Forside / Projekter / Selvportræt */
+.broedkrummer {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.broedkrummer a {
+  color: var(--pink);
+  text-decoration: none;
+}
+
+.broedkrummer a:hover {
+  text-decoration: underline;
+}
+
+
+/* ---------- 6. FORSIDE ---------- */
+
+.hero {
+  background-color: var(--sort);
+  color: var(--papir);
+  padding: 80px 0;
+}
+
+.hero .container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.hero h1 {
+  font-size: 88px;
+  margin: 24px 0;
+}
+
+.hero-tekst {
+  font-size: 20px;
+  max-width: 520px;
+  margin-bottom: 40px;
+}
+
+.knapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+/* Billede med pink tape og en lille hældning – mit "råt og punk" udtryk */
+.tape-billede {
+  position: relative;
+  margin: 0;
+  transform: rotate(2deg);
+}
+
+.tape-billede::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 40%;
+  width: 90px;
+  height: 26px;
+  background-color: var(--pink);
+  transform: rotate(-3deg);
+}
+
+.hero .tape-billede img {
+  width: 100%;
+  max-width: 460px;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  margin-left: auto;
+}
+
+/* Det pinke bånd med fagområder */
+.baand {
+  background-color: var(--pink);
+  text-align: center;
+  padding: 12px 24px;
+}
+
+/* Sektioner på lys baggrund får luft over og under (Proximity) */
+.sektion {
+  padding: 80px 0;
+}
+
+
+/* ---------- 7. PROJEKTKORT ---------- */
+
+/* Gitter med projekter – 2 kolonner på forsiden, 3 på projektsiden */
+.projekt-gitter {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 48px 24px;
+  margin: 40px 0 48px;
+}
+
+.projekt-gitter.tre {
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 0;
+}
+
+.projektkort {
+  text-decoration: none;
+  display: block;
+}
+
+/* Alle kortbilleder har samme format, så gitteret står pænt (Repetition) */
+.projektkort img {
+  width: 100%;
+  aspect-ratio: 5 / 3;
+  object-fit: cover;
+  border: 1px solid var(--sort);
+  background-color: #e6e0d6;
+  margin-bottom: 16px;
+}
+
+/* Plakater og portrætter vises hele i stedet for at blive beskåret */
+.projektkort img.hel {
+  object-fit: contain;
+}
+
+.projektkort h3 {
+  margin-bottom: 4px;
+}
+
+.projektkort p {
+  color: var(--graa);
+  font-size: 16px;
+  margin: 0;
+}
+
+.projektkort:hover h3 {
+  text-decoration: underline;
+  text-decoration-color: var(--pink);
+  text-decoration-thickness: 4px;
+}
+
+
+/* ---------- 8. PROJEKTSIDER ---------- */
+
+.projekt-top {
+  display: flex;
+  justify-content: space-between;
+  padding: 32px 0 40px;
+}
+
+.projekt-indhold {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.projekt-indhold figure {
+  margin: 0;
+}
+
+.projekt-indhold figure img,
+.projekt-indhold video {
+  width: 100%;
+  max-height: 560px;
+  object-fit: contain;
+  margin-bottom: 24px;
+}
+
+/* To billeder side om side i "Graffiti i fokus" */
+.billedpar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 24px;
+}
+
+/* Bundnavigation: ← Alle projekter / Næste projekt → */
+.projekt-nav {
+  display: flex;
+  justify-content: space-between;
+  border-top: 2px solid var(--sort);
+  margin-top: 48px;
+  padding: 24px 0 40px;
+}
+
+
+/* ---------- 9. OM MIG ---------- */
+
+.om-intro {
+  display: grid;
+  grid-template-columns: 5fr 6fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.om-intro .tape-billede {
+  transform: rotate(-1.5deg);
+}
+
+.om-intro .tape-billede img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: top;
+}
+
+.om-intro h2 {
+  font-size: 48px;
+}
+
+.om-intro p {
+  font-size: 20px;
+}
+
+/* Listen "Det kan jeg bidrage med" */
+.kompetencer {
+  border-top: 2px solid var(--sort);
+  margin-top: 80px;
+  padding-top: 40px;
+}
+
+.kompetence {
+  display: grid;
+  grid-template-columns: 5fr 9fr;
+  gap: 24px;
+  padding: 24px 0;
+}
+
+.kompetence h3 {
+  margin: 0;
+}
+
+.kompetence h3 span {
+  margin-right: 16px;
+}
+
+.kompetence p {
+  margin: 0;
+}
+
+
+/* ---------- 10. KONTAKT OG FORMULAR ---------- */
+
+.kontakt {
+  background-color: var(--sort);
+  color: var(--papir);
+  padding: 80px 0;
+}
+
+.kontakt .container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+}
+
+.kontakt-info p {
+  margin-bottom: 48px;
+}
+
+.kontakt-info a {
+  color: var(--pink);
+}
+
+.formular label {
+  display: block;
+  font-weight: 700;
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.formular input,
+.formular textarea {
+  display: block;
+  width: 100%;
+  background-color: var(--felt);
+  color: var(--papir);
+  border: 1px solid #6a6a6a;
+  padding: 14px;
+  font-family: var(--broedtekst);
+  font-size: 16px;
+  margin-bottom: 24px;
+}
+
+.formular textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
+/* Tydelig pink kant når man skriver i et felt */
+.formular input:focus,
+.formular textarea:focus {
+  outline: 2px solid var(--pink);
+  border-color: var(--pink);
+}
+
+/* Kvitteringsside */
+.kvittering {
+  padding: 120px 0;
+  text-align: center;
+}
+
+.kvittering h1 {
+  font-size: 64px;
+}
+
+.kvittering p {
+  font-size: 20px;
+  margin-bottom: 40px;
+}
+
+
+/* ---------- 11. FOOTER ---------- */
+
+.footer {
+  background-color: var(--pink);
+  padding: 32px 0;
+}
+
+.footer .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-logo {
+  font-family: var(--overskrift);
+  font-size: 18px;
+  text-decoration: none;
+}
+
+.footer a {
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.footer a:hover {
+  text-decoration: underline;
+}
+
+
+/* ---------- 12. RESPONSIVT DESIGN ----------
+   Breakpoints:
+   - Under 1100px: tablet (mindre margin, mindre overskrifter)
+   - Under 800px: mobil (alt i én kolonne, menu under logo) */
+
+@media (max-width: 1100px) {
+  :root {
+    --kant: 40px;
+  }
+
+  h1,
+  .hero h1 {
+    font-size: 64px;
+  }
+
+  .nav ul {
+    gap: 12px;
+  }
+
+  .nav a {
+    padding: 10px 14px;
+    font-size: 15px;
+  }
+
+  .projekt-gitter.tre {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 800px) {
+  :root {
+    --kant: 20px;
+  }
+
+  body {
+    font-size: 16px;
+  }
+
+  h1,
+  .hero h1 {
+    font-size: 44px;
+  }
+
+  h2,
+  .om-intro h2 {
+    font-size: 30px;
+  }
+
+  h3 {
+    font-size: 20px;
+  }
+
+  /* Menuen lægger sig under logoet i et gitter med 2 x 2 knapper */
+  .header .container {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .nav {
+    width: 100%;
+  }
+
+  .nav ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .nav a {
+    text-align: center;
+    padding: 10px 6px;
+    font-size: 15px;
+    white-space: nowrap;   /* "Kontakt mig ↗" må ikke deles over to linjer */
+  }
+
+  .logo img {
+    width: 64px;
+  }
+
+  /* Projektbilleder må ikke fylde hele mobilskærmen i højden */
+  .projekt-indhold figure img,
+  .projekt-indhold video {
+    max-height: 420px;
+  }
+
+  /* Alle gitre bliver til én kolonne */
+  .hero .container,
+  .projekt-gitter,
+  .projekt-gitter.tre,
+  .projekt-indhold,
+  .om-intro,
+  .kompetence,
+  .kontakt .container {
+    grid-template-columns: 1fr;
+  }
+
+  .hero,
+  .sektion,
+  .kontakt {
+    padding: 48px 0;
+  }
+
+  .om-intro,
+  .hero .container,
+  .kontakt .container {
+    gap: 40px;
+  }
+
+  .hero-tekst,
+  .om-intro p {
+    font-size: 17px;
+  }
+
+  .hero .tape-billede img {
+    margin: 0 auto;
+  }
+
+  .baand {
+    font-size: 14px;
+  }
+
+  .projekt-top {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .kompetencer {
+    margin-top: 48px;
+  }
+
+  .kompetence {
+    gap: 8px;
+  }
+
+  .tekstlink {
+    font-size: 17px;
+  }
+
+  .kvittering h1 {
+    font-size: 40px;
+  }
+}
