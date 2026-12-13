@@ -579,7 +579,7 @@ a {
   background-attachment: fixed;   /* Teksturen ligger stille, så der ikke kommer synlige kanter mellem fladerne */
 }
 
-/* Raster: prikker, der bliver mindre og "løber ud" under en flade */
+/* Raster: sorte prikker, der bliver mindre og "løber ud" under sidetitlen og det pinke bånd */
 .sidetitel,
 .baand {
   position: relative;
@@ -594,11 +594,6 @@ a {
   top: 100%;
   height: 72px;
   background-image: url("../images/raster.svg");
-}
-
-/* Under det pinke bånd på forsiden er prikkerne pink */
-.baand::after {
-  background-image: url("../images/raster-pink.svg");
 }
 
 /* Revet kant: den sorte kontaktsektion og den pinke footer
