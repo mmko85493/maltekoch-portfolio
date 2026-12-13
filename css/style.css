@@ -49,6 +49,16 @@ body {
   font-family: var(--broedtekst);
   font-size: 18px;
   line-height: 1.5;
+
+  /* Siden er mindst lige så høj som skærmen, og footeren skubbes ned i bunden */
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Indholdet fylder den ledige plads, så footeren altid ender nederst */
+main {
+  flex-grow: 1;
 }
 
 h1,
@@ -349,7 +359,11 @@ a {
   object-fit: contain;
 }
 
+/* På projektsiden er kortenes titler h2 (ingen overskrift over dem), på forsiden h3.
+   Begge får samme størrelse som h3, så kortene ser ens ud. */
+.projektkort h2,
 .projektkort h3 {
+  font-size: 24px;
   margin-bottom: 4px;
 }
 
@@ -674,7 +688,9 @@ a {
     font-size: 30px;
   }
 
-  h3 {
+  h3,
+  .projektkort h2,
+  .projektkort h3 {
     font-size: 20px;
   }
 
