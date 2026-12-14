@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&amp;family=DM+Sans:wght@400;700&amp;display=swap" rel="stylesheet">
-  <!-- ?v=3 er et versionsnummer: det tvinger browseren til at hente den nyeste CSS-fil -->
-  <link rel="stylesheet" href="css/style.css?v=3">
+  <!-- ?v=4 er et versionsnummer: det tvinger browseren til at hente den nyeste CSS-fil -->
+  <link rel="stylesheet" href="css/style.css?v=4">
 </head>
 <body>
 
@@ -43,17 +43,21 @@
           <p class="label">Projekt &nbsp;/&nbsp; 03 af 06</p>
           <p class="label">Adobe After Effects</p>
         </div>
+        <!-- Animationen afspilles med browserens egne knapper (ingen JavaScript) -->
+        <figure class="projekt-medie">
+          <video src="video/biltur.mp4" poster="images/biltur.jpg" controls muted loop playsinline width="800" height="450">
+            Din browser kan ikke afspille videoen.
+          </video>
+        </figure>
         <div class="projekt-indhold">
           <div>
             <h2>Opgaven</h2>
-            <p>En bil skulle køre gennem billedet i et klip på højst fem sekunder. Her er bilen og hjulene delt op, så hjulene kan dreje hver for sig.</p>
+            <p>Opgaven var at lave en kort 2D-animation i Adobe After Effects, hvor en bil kører gennem billedet. Klippet måtte højst vare fem sekunder, og bevægelsen skulle virke troværdig.</p>
           </div>
-          <figure>
-            <!-- Animationen afspilles med browserens egne knapper (ingen JavaScript) -->
-            <video src="video/biltur.mp4" poster="images/biltur.jpg" controls muted loop playsinline width="800" height="450">
-              Din browser kan ikke afspille videoen.
-            </video>
-          </figure>
+          <div>
+            <h2>Min løsning</h2>
+            <p>Jeg delte bilen op i karosseri og hjul, så hjulene kunne rotere hver for sig, mens bilen bevæger sig hen over billedet. En lys prik på hvert hjul gør rotationen synlig, så øjet opfatter, at bilen faktisk kører.</p>
+          </div>
         </div>
         <nav class="projekt-nav" aria-label="Projektnavigation">
           <a href="projekter.html" class="tekstlink">← Alle projekter</a>
