@@ -475,12 +475,17 @@ a {
   padding: 24px 0;
 }
 
+/* Nummer og tekst står side om side (flex), så en overskrift
+   på to linjer starter under første ord og ikke under nummeret (Alignment i C.R.A.P.) */
 .kompetence h3 {
   margin: 0;
+  display: flex;
+  gap: 16px;
 }
 
+/* Nummeret må ikke blive klemt sammen */
 .kompetence h3 span {
-  margin-right: 16px;
+  flex-shrink: 0;
 }
 
 .kompetence p {
