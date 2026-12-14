@@ -233,6 +233,7 @@ img, video {
   max-width: 460px;
   aspect-ratio: 4 / 5;
   object-fit: cover;
+  object-position: 50% 30%; /* viser lidt mere af toppen, så hovedet ikke bliver skåret */
   margin-left: auto;
 }
 
@@ -350,9 +351,9 @@ img, video {
 
 .om-intro .tape-billede img {
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 4 / 5;
   object-fit: cover;
-  object-position: top;
+  object-position: 50% 70%; /* viser både telefonen og mit ansigt */
 }
 
 .om-intro h2 { font-size: 48px; }
